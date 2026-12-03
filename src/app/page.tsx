@@ -2,12 +2,10 @@
 
 import { useMemo, useState } from "react";
 
-type Product = { id: number; name: string; category: string; commission: string; status: string };
+type Product = { id: number; name: string; category: string; price: string; commission: string; status: string };
 
 const initialProducts: Product[] = [
-  { id: 1, name: "示例：每日坚果组合", category: "食品", commission: "20%", status: "待补充资料" },
-  { id: 2, name: "示例：厨房清洁湿巾", category: "日用品", commission: "15%", status: "待补充资料" },
-  { id: 3, name: "示例：即食杂粮粥", category: "食品", commission: "18%", status: "待补充资料" }
+  { id: 1, name: "华畅老卤料包（50克/10小包）", category: "食品·调味料", price: "¥9.9（用户提供，待核实橱窗价）", commission: "待向供应链确认", status: "资料待完善" }
 ];
 
 export default function Home() {
@@ -22,7 +20,7 @@ export default function Home() {
   function addProduct(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!name.trim()) return;
-    setProducts((items) => [{ id: Date.now(), name: name.trim(), category, commission: commission.trim() || "待确认", status: "待补充资料" }, ...items]);
+    setProducts((items) => [{ id: Date.now(), name: name.trim(), category, price: "待填写", commission: commission.trim() || "待确认", status: "待补充资料" }, ...items]);
     setName("");
     setCommission("");
   }
@@ -55,7 +53,7 @@ export default function Home() {
           </div>
 
           <section className="stats">
-            <div className="stat"><div className="stat-label">商品库</div><div className="stat-value">{products.length}</div><div className="stat-foot">个商品条目（含演示数据）</div></div>
+            <div className="stat"><div className="stat-label">商品库</div><div className="stat-value">{products.length}</div><div className="stat-foot">个商品条目（当前含1个待核实商品）</div></div>
             <div className="stat"><div className="stat-label">今日视频目标</div><div className="stat-value">0 <span style={{fontSize:13,color:"#929aa6",fontWeight:500}}>/ 3</span></div><div className="stat-foot">完成后更新生产记录</div></div>
             <div className="stat"><div className="stat-label">待审核视频</div><div className="stat-value">0</div><div className="stat-foot">发布前需要人工确认</div></div>
             <div className="stat"><div className="stat-label">累计发布</div><div className="stat-value">0</div><div className="stat-foot">接入发布记录后统计</div></div>
@@ -82,9 +80,9 @@ export default function Home() {
             </form>
             <div className="toolbar" style={{marginBottom:10}}><input className="search" placeholder="搜索商品名称…" value={search} onChange={(e) => setSearch(e.target.value)} /></div>
             <div className="table-wrap">
-              <table><thead><tr><th>商品名称</th><th>分类</th><th>佣金</th><th>资料状态</th></tr></thead>
-                <tbody>{filtered.map((p) => <tr key={p.id}><td><div className="product-name">{p.name}</div><div className="product-sub">商品 #{p.id}</div></td><td>{p.category}</td><td>{p.commission}</td><td><span className="pill amber">{p.status}</span></td></tr>)}
-                {filtered.length === 0 && <tr><td colSpan={4} className="empty">没有找到商品，试试添加一个商品。</td></tr>}</tbody>
+              <table><thead><tr><th>商品名称</th><th>分类</th><th>参考售价</th><th>佣金</th><th>资料状态</th></tr></thead>
+                <tbody>{filtered.map((p) => <tr key={p.id}><td><div className="product-name">{p.name}</div><div className="product-sub">商品 #{p.id}</div></td><td>{p.category}</td><td>{p.price}</td><td>{p.commission}</td><td><span className="pill amber">{p.status}</span></td></tr>)}
+                {filtered.length === 0 && <tr><td colSpan={5} className="empty">没有找到商品，试试添加一个商品。</td></tr>}</tbody>
               </table>
             </div>
           </section>
